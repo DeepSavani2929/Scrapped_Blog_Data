@@ -7,7 +7,7 @@ const scrapeBlogs = async () => {
     let allBlogs = [];
 
     const browser = await puppeteer.launch({
-      headless: true
+      headless: true,
     });
 
     const page = await browser.newPage();
@@ -29,9 +29,12 @@ const scrapeBlogs = async () => {
         const results = [];
 
         blogItems.forEach((el) => {
-          const dateText = el.querySelector(".post-date")?.innerText.trim() || "";
-          const category = el.querySelector(".post-category a")?.innerText.trim() || "";
-          const title = el.querySelector(".entry-title a")?.innerText.trim() || "";
+          const dateText =
+            el.querySelector(".post-date")?.innerText.trim() || "";
+          const category =
+            el.querySelector(".post-category a")?.innerText.trim() || "";
+          const title =
+            el.querySelector(".entry-title a")?.innerText.trim() || "";
           const url = el.querySelector(".entry-title a")?.href || "";
 
           if (title) {
@@ -39,7 +42,7 @@ const scrapeBlogs = async () => {
               title,
               date: dateText,
               category,
-              url
+              url,
             });
           }
         });
@@ -61,7 +64,7 @@ const scrapeBlogs = async () => {
     for (const blog of allBlogs) {
       const exists = await Blog.findOne({
         title: blog.title,
-        date: blog.date
+        date: blog.date,
       });
 
       if (!exists) {
@@ -71,11 +74,9 @@ const scrapeBlogs = async () => {
     }
 
     console.log(`Saved ${savedCount} new blogs`);
-
   } catch (error) {
     console.error("Scraping failed:", error);
   }
 };
-
 
 module.exports = { scrapeBlogs };
